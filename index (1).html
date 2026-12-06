@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traductoare – Laboratorul Automatizări</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f5f3;--grid:#d5dedb;--ink:#10243a;--mut:#4d6074;--cu:#c4561a;--ok:#1b7f56;--bad:#b3261e;--card:#fff;--line:#10243a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1a27;--grid:#1a2c3d;--ink:#e6eef5;--mut:#9db0c2;--cu:#ff8a4c;--ok:#4cd39a;--bad:#ff7b72;--card:#142435;--line:#e6eef5}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px;color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:0 18px 60px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(46px,10vw,104px);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(28px,5vw,40px);font-weight:800;margin:56px 0 6px}
+h3{font-size:21px;font-weight:600;margin-bottom:4px}
+p{margin:.5em 0;max-width:70ch}
+.hero{padding:48px 0 12px}
+.hero p.sub{font-size:19px;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-weight:500}
+.meta b{color:var(--cu)}
+.wire{margin:26px 0 0;width:100%;height:auto}
+.wire .w{stroke:var(--ink);stroke-width:2.5;fill:none}
+.wire .s{stroke:var(--cu);stroke-width:3;fill:none;stroke-dasharray:14 10;animation:fl 1.1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-24}}
+.wire text{fill:var(--ink);font:600 13px "IBM Plex Sans",sans-serif}
+.box{border:2px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chips button,.btn{font:600 15px "IBM Plex Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:4px;cursor:pointer}
+.chips button[aria-pressed=true],.btn.p{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+#tinfo{min-height:150px}
+#tinfo dl{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;margin:8px 0 0}
+#tinfo dt{font-weight:600;color:var(--cu)}#tinfo dd{margin:0}
+.vid{border:2px solid var(--line);background:var(--card);border-radius:4px;overflow:hidden;margin:14px 0 26px}
+.vid svg{display:block;width:100%;height:auto;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/16px 16px}
+.vid .nd rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:.4s}
+.vid .nd.on rect{fill:var(--cu);stroke:var(--cu)}
+.vid .nd text{fill:var(--ink);font:600 13px "IBM Plex Sans",sans-serif;text-anchor:middle;transition:.4s}
+.vid .nd.on text{fill:#fff}
+.vid .pl{fill:var(--cu);stroke:var(--bg);stroke-width:3;transition:transform 1.2s cubic-bezier(.6,0,.3,1)}
+.vid .cap{padding:12px 16px;min-height:76px;font-weight:500}
+.vid .ctl{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:2px solid var(--line)}
+.vid .bar{flex:1;height:6px;background:var(--grid);border-radius:3px;overflow:hidden}
+.vid .bar i{display:block;height:100%;width:0;background:var(--cu)}
+.vt{padding:10px 16px 0;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:19px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:16px 18px;margin:14px 0}
+.q h3{font-size:18px;font-family:"IBM Plex Sans",sans-serif}
+.q .o{display:block;width:100%;text-align:left;margin:8px 0 0;font:500 16px "IBM Plex Sans",sans-serif;border:2px solid var(--grid);background:transparent;color:var(--ink);padding:9px 12px;border-radius:4px;cursor:pointer}
+.q .o:hover:not(:disabled){border-color:var(--ink)}
+.q .o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.q .o.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.q .ex{margin-top:10px;color:var(--mut);font-size:15px;display:none}
+.res{font:800 clamp(30px,6vw,48px) "Bricolage Grotesque",sans-serif;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1.5px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--bg)}
+.wrap{overflow-x:auto}
+#fisa{border:3px double var(--line);background:var(--card);padding:22px;margin-top:14px}
+#fisa .top{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:start}
+#fisa .qr{width:190px;background:#fff;padding:8px;border:2px solid #000}
+#fisa .qr svg{display:block;width:100%;height:auto}
+.fld{border-bottom:1.5px solid var(--line);display:inline-block;min-width:150px;height:1.2em;vertical-align:bottom}
+.bub{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 28px;margin-top:14px}
+.bub div{display:flex;align-items:center;gap:8px;font-weight:600}
+.bub i{width:24px;height:24px;border:2px solid var(--line);border-radius:50%;display:inline-grid;place-items:center;font:600 11px "IBM Plex Sans";font-style:normal}
+.bub i.f{background:var(--ink);color:var(--bg)}
+a{color:var(--cu);font-weight:600;word-break:break-all}
+footer{margin-top:50px;color:var(--mut);font-size:14px}
+@media(max-width:600px){#fisa .top{grid-template-columns:1fr}#fisa .qr{width:170px}.bub{grid-template-columns:1fr}#tinfo dl{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#000}main>*:not(#fisa-s){display:none!important}#fisa-s{display:block}#fisa-s>*:not(#fisa){display:none}.noprint{display:none}}
+@media(prefers-reduced-motion:reduce){.wire .s{animation:none}.vid .pl{transition:none}}
+</style></head><body><main>
+
+<header class="hero">
+<p class="sub" style="margin:0">Modulul Sisteme de automatizare · Clasa a XI-a, profil electric</p>
+<h1>Traductoare</h1>
+<svg class="wire" viewBox="0 0 900 110" role="img" aria-label="Lanțul de măsurare: mărime fizică, traductor, semnal electric, automat programabil">
+<g class="w"><rect x="10" y="30" width="170" height="50" rx="3"/><rect x="250" y="30" width="170" height="50" rx="3"/><rect x="490" y="30" width="170" height="50" rx="3"/><rect x="730" y="30" width="160" height="50" rx="3"/></g>
+<path class="s" d="M180 55H250M420 55H490M660 55H730"/>
+<g text-anchor="middle"><text x="95" y="60">Mărime fizică</text><text x="335" y="60">TRADUCTOR</text><text x="575" y="60">Semnal electric</text><text x="810" y="60">Automat (PLC)</text>
+<text x="95" y="102" style="font-weight:400">T, n, p, λ, h</text><text x="575" y="102" style="font-weight:400">4–20 mA · 0–10 V</text></g></svg>
+<div class="meta"><span><b>Profesor</b> Grigore Melu</span><span><b>Durata</b> 50 min</span><span><b>Locul</b> Laboratorul Automatizări</span></div>
+</header>
+
+<section>
+<h2>Ce vei știi la sfârșit</h2>
+<div class="grid">
+<div class="box"><h3>Definești</h3>Traductorul și lanțul de măsurare, mărimea de intrare și semnalul unificat de ieșire.</div>
+<div class="box"><h3>Recunoști</h3>Cele 5 traductoare din laborator: temperatură, turație, presiune, lambda, nivel.</div>
+<div class="box"><h3>Calculezi</h3>Turația din impulsuri, presiunea hidrostatică, rezistența Pt100.</div>
+<div class="box"><h3>Montezi</h3>Fiecare traductor la locul lui, pe mașina virtuală 3D, contra cronometru.</div>
+</div>
+</section>
+
+<section>
+<h2>1. Ce este un traductor?</h2>
+<p>Traductorul transformă o <b>mărime fizică</b> (temperatură, turație, presiune, concentrație, nivel) într-un <b>semnal electric</b> pe care automatul îl poate citi. Fără el, un sistem de automatizare „nu vede” procesul.</p>
+<div class="grid">
+<div class="box"><h3>După principiu</h3><b>Activ</b> (generează tensiune singur: termocuplu, sonda lambda) și <b>pasiv</b> (are nevoie de alimentare: Pt100, piezorezistiv).</div>
+<div class="box"><h3>După ieșire</h3><b>Analogic</b> (4–20 mA, 0–10 V) sau <b>numeric</b> (impulsuri, PNP/NPN, magistrale).</div>
+<div class="box"><h3>Caracteristici</h3>Domeniu de măsurare, sensibilitate, liniaritate, precizie, timp de răspuns.</div>
+</div>
+<p><b>De ce 4–20 mA?</b> Curentul nu se pierde pe cablu lung, iar 4 mA înseamnă „zero viu”: dacă citești 0 mA, firul e rupt, nu măsurarea zero.</p>
+</section>
+
+<section>
+<h2>2. Videoclipuri de lecție</h2>
+<p>Trei animații scurte, câte patru scene. Apasă play sau parcurge scenele cu săgețile.</p>
+<div id="vids"></div>
+</section>
+
+<section>
+<h2>3. Cele cinci traductoare din laborator</h2>
+<div class="chips" id="chips" role="group" aria-label="Alege traductorul"></div>
+<div class="box" id="tinfo" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>4. Test grilă</h2>
+<p>Opt întrebări. Alege un răspuns pe întrebare. Se evaluează automat, iar răspunsurile apar și pe fișa de mai jos.</p>
+<div id="quiz"></div>
+<div class="box" id="final" style="display:none"><div class="res" id="nota"></div><div id="msg"></div></div>
+</section>
+
+<section id="fisa-s">
+<h2>5. Fișa de răspunsuri și jocul 3D</h2>
+<div id="fisa">
+<div class="top"><div>
+<h3 style="font-size:26px">Laboratorul Automatizări – Traductoare</h3>
+<p style="margin:6px 0">Elev: <span class="fld"></span> &nbsp; Clasa: <span class="fld" style="min-width:60px"></span></p>
+<p style="margin:6px 0">Puncte joc: <span class="fld" style="min-width:70px"></span> Montaje: <span class="fld" style="min-width:36px"></span>/5 Greșeli: <span class="fld" style="min-width:36px"></span> Timp: <span class="fld" style="min-width:60px"></span></p>
+<p style="margin:6px 0">Notă test: <b id="fn">—</b> &nbsp; Profesor: Grigore Melu</p>
+</div>
+<div><div class="qr" role="img" aria-label="Cod QR către jocul 3D Traductoare"><img alt="Cod QR către jocul 3D" style="display:block;width:100%;height:auto" src="data:image/png;base64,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"></div><div style="text-align:center;font-weight:600;margin-top:4px">Scanează și joacă</div></div></div>
+<div class="bub" id="bub"></div>
+<p style="font-size:15px;margin-top:14px">Joc: montează cele 5 traductoare în 5 minute, cu sub 3 greșeli. Montaj corect +200 puncte, quiz corect +100.</p>
+</div>
+<p class="noprint">Link joc: <a href="https://gd.games/games/460d5a50-10ef-41e6-b1bd-dd712e625ab6">gd.games/games/460d5a50-…</a><br>Pentru tipărire: Export → PDF din meniul paginii.</p>
+<div class="box"><h3>Cum se joacă</h3>
+<div class="wrap"><table><tr><th>Acțiune</th><th>Comandă</th></tr>
+<tr><td>Mișcare</td><td>W A S D + mouse (click o dată pentru a prinde mouse-ul); pe tabletă, joystick stânga</td></tr>
+<tr><td>Schimbi slotul</td><td>Tastele 1–5 sau rotița mouse-ului</td></tr>
+<tr><td>Iei un traductor</td><td>Țintești cu punctul verde + CLICK</td></tr>
+<tr><td>Quiz la stand</td><td>E, apoi răspunzi cu 1–4</td></tr>
+<tr><td>Montezi</td><td>Țintești locașul de pe mașină + CLICK</td></tr>
+<tr><td>Victorie</td><td>5/5 montate în 5 minute, sub 3 greșeli: motorul pornește</td></tr></table></div></div>
+</section>
+
+<section>
+<h2>Desfășurarea lecției</h2>
+<div class="wrap"><table>
+<tr><th>Min.</th><th>Etapa</th><th>Activitate</th></tr>
+<tr><td>0–5</td><td>Captarea atenției</td><td>Animația lanțului de măsurare; întrebarea „Cum simte un automat temperatura?”</td></tr>
+<tr><td>5–15</td><td>Prezentarea noului conținut</td><td>Definiție, clasificare, videoclipurile 1–3</td></tr>
+<tr><td>15–25</td><td>Explorare</td><td>Cele 5 traductoare, exemple de calcul</td></tr>
+<tr><td>25–35</td><td>Evaluare formativă</td><td>Testul grilă, completarea fișei</td></tr>
+<tr><td>35–47</td><td>Aplicare</td><td>Jocul 3D, pe echipe, cu scanarea codului QR</td></tr>
+<tr><td>47–50</td><td>Feedback</td><td>Scoruri, concluzii, temă</td></tr></table></div>
+<p>Competențe vizate: identificarea componentelor unui sistem de automatizare, alegerea traductorului potrivit mărimii măsurate, lucrul în siguranță în laborator.</p>
+<footer>Lecție realizată pentru Prof. Grigore Melu · Traductoare · Sisteme de automatizare, clasa a XI-a</footer>
+</section>
+</main>
+<script>
+const T={
+"Temperatură":{t:"Pt100 / termocuplu / NTC",p:"Rezistența metalului crește cu temperatura (Pt100: 100 Ω la 0 °C, 138,5 Ω la 100 °C).",o:"Variație de rezistență, apoi 4–20 mA",u:"Cuptoare, motoare, instalații termice"},
+"Turație":{t:"Inductiv / Hall",p:"Un dinte al roții fonice trece prin câmp magnetic și generează un impuls. n = f · 60 / z.",o:"Tren de impulsuri (Hz)",u:"Arbori motor, ventilatoare, ABS"},
+"Presiune":{t:"Piezorezistiv",p:"Membrana se deformează, rezistențele punții Wheatstone se modifică.",o:"4–20 mA sau 0–10 V",u:"Hidraulică, pneumatică, ulei motor"},
+"Lambda":{t:"Dioxid de zirconiu (ZrO₂)",p:"Compară oxigenul din gazele arse cu cel din aer. Amestec bogat: ≈0,9 V, sărac: ≈0,1 V.",o:"Tensiune 0,1–0,9 V",u:"Evacuare auto, reglarea injecției (λ = 1)"},
+"Nivel":{t:"Plutitor / capacitiv / ultrasonic",p:"Presiunea hidrostatică p = ρ · g · h este proporțională cu înălțimea lichidului.",o:"Contact sau 4–20 mA",u:"Rezervoare, castele de apă, bazine"}};
+const ch=document.getElementById('chips'),ti=document.getElementById('tinfo');
+function show(k){[...ch.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k));const d=T[k];
+ti.innerHTML=`<h3>Traductor de ${k.toLowerCase()}</h3><dl><dt>Tip</dt><dd>${d.t}</dd><dt>Principiu</dt><dd>${d.p}</dd><dt>Ieșire</dt><dd>${d.o}</dd><dt>Utilizare</dt><dd>${d.u}</dd></dl>`}
+Object.keys(T).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);ch.appendChild(b)});show("Temperatură");
+
+const V=[
+{t:"Videoclip 1 · Lanțul de măsurare",n:["Mărime fizică","Traductor","Semnal unificat","Automat PLC"],c:["Procesul produce o mărime fizică: temperatură, turație, presiune, nivel.","Traductorul o convertește în mărime electrică, proporțională cu valoarea reală.","Semnalul este adus la forma standard 4–20 mA sau 0–10 V, rezistent la zgomot.","Automatul compară valoarea cu cea dorită și comandă elementul de execuție."]},
+{t:"Videoclip 2 · Temperatura cu Pt100",n:["Căldură","Pt100","Punte + amplif.","4–20 mA"],c:["Temperatura mediului crește, iar senzorul se încălzește.","Rezistența platinei crește aproape liniar: 100 Ω la 0 °C, 138,5 Ω la 100 °C.","Puntea Wheatstone transformă variația de rezistență în tensiune mică, care se amplifică.","Convertorul o livrează ca 4–20 mA către automat."]},
+{t:"Videoclip 3 · Sonda lambda",n:["Gaze arse","Sondă ZrO₂","Calculator ECU","Injecție"],c:["Motorul evacuează gaze cu mai mult sau mai puțin oxigen rămas nears.","Celula de zirconiu dă tensiune: ≈0,9 V la amestec bogat, ≈0,1 V la sărac.","Calculatorul urmărește tensiunea și caută amestecul ideal λ = 1 (14,7 : 1).","Corectează timpul de injecție, iar motorul consumă mai puțin și poluează mai puțin."]}];
+const vb=document.getElementById('vids');
+V.forEach(v=>{const el=document.createElement('div');el.className='vid';let s='';
+v.n.forEach((x,i)=>s+=`<g class="nd"><rect x="${14+i*118}" y="40" width="100" height="56" rx="4"/><text x="${64+i*118}" y="73">${x}</text></g>`);
+el.innerHTML=`<div class="vt">${v.t}</div><svg viewBox="0 0 480 140" aria-hidden="true"><path d="M114 68H132M232 68H250M350 68H368" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--ink)"/>${s}<circle class="pl" cx="64" cy="20" r="8"/></svg><div class="cap" aria-live="polite"></div><div class="ctl"><button class="btn p" data-a="pp">Play</button><button class="btn" data-a="pv" aria-label="Scena anterioară">‹</button><button class="btn" data-a="nx" aria-label="Scena următoare">›</button><div class="bar"><i></i></div></div>`;
+vb.appendChild(el);let i=0,tm=null;const nd=[...el.querySelectorAll('.nd')],pl=el.querySelector('.pl'),cp=el.querySelector('.cap'),bar=el.querySelector('i'),pb=el.querySelector('[data-a=pp]');
+function go(k){i=(k+4)%4;nd.forEach((n,j)=>n.classList.toggle('on',j==i));pl.style.transform=`translateX(${i*118}px)`;cp.textContent=(i+1)+'/4 · '+v.c[i];bar.style.width=((i+1)*25)+'%'}
+function st(){clearInterval(tm);tm=null;pb.textContent='Play'}
+el.onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a=='pv'){st();go(i-1)}else if(a=='nx'){st();go(i+1)}else if(tm)st();else{pb.textContent='Pauză';tm=setInterval(()=>go(i+1),4200)}};go(0)});
+
+const Q=[
+["Ce este un traductor?",["Un releu de protecție","Un dispozitiv care transformă o mărime fizică în semnal electric","Un motor de execuție","O sursă de alimentare"],1,"Traductorul convertește mărimea măsurată într-un semnal electric prelucrabil de automat."],
+["Ce măsoară traductorul de turație?",["Temperatura motorului","Presiunea uleiului","Numărul de rotații pe minut","Nivelul combustibilului"],2,"Turația se exprimă în rotații pe minut (rpm), din impulsurile generate de roata fonică."],
+["Sonda lambda măsoară:",["Conținutul de oxigen din gazele de evacuare","Presiunea din galeria de admisie","Temperatura lichidului de răcire","Viteza vehiculului"],0,"Oxigenul rămas indică raportul aer–combustibil; λ = 1 este amestecul stoichiometric."],
+["Ce rezistență are un traductor Pt100 la 0 °C?",["10 Ω","100 Ω","138,5 Ω","1000 Ω"],1,"Pt100 are 100 Ω la 0 °C și 138,5 Ω la 100 °C."],
+["De ce se folosește semnalul 4–20 mA, nu 0–20 mA?",["Consumă mai puțin","Se poate detecta o ruptură de fir","Este mai ieftin","Funcționează doar în alternativ"],1,"4 mA este „zero viu”: 0 mA semnalizează defect de linie."],
+["O roată fonică are 60 de dinți și dă 1200 Hz. Ce turație are arborele?",["20 rpm","120 rpm","1200 rpm","72 000 rpm"],2,"n = f · 60 / z = 1200 · 60 / 60 = 1200 rpm."],
+["Cum funcționează traductorul de presiune piezorezistiv?",["Rezistența se schimbă la deformarea membranei","Produce lumină","Măsoară câmp magnetic","Numără impulsuri"],0,"Deformarea membranei dezechilibrează puntea Wheatstone."],
+["Ce presiune hidrostatică dă o coloană de apă de 2 m (ρ = 1000 kg/m³, g ≈ 9,81 m/s²)?",["≈ 2 kPa","≈ 9,8 kPa","≈ 19,6 kPa","≈ 196 kPa"],2,"p = ρ · g · h = 1000 · 9,81 · 2 ≈ 19 620 Pa ≈ 19,6 kPa."]];
+const qz=document.getElementById('quiz'),bu=document.getElementById('bub');let sc=0,dn=0;
+Q.forEach((q,n)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML=`<h3>${n+1}. ${q[0]}</h3>`+q[1].map((o,j)=>`<button class="o" data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')+`<div class="ex">${q[3]}</div>`;
+d.onclick=e=>{const b=e.target.closest('.o');if(!b||d.dataset.d)return;d.dataset.d=1;const j=+b.dataset.j;
+d.querySelectorAll('.o').forEach((x,k)=>{x.disabled=true;if(k==q[2])x.classList.add('ok')});if(j!=q[2])b.classList.add('no');else sc++;
+d.querySelector('.ex').style.display='block';const m=bu.children[n].querySelector('i');m.classList.add('f');m.textContent='ABCD'[j];
+if(++dn==Q.length){const g=Math.max(1,Math.round(100*sc/Q.length)/10);document.getElementById('final').style.display='block';
+document.getElementById('nota').textContent='Nota ta: '+g.toString().replace('.',',');document.getElementById('fn').textContent=g.toString().replace('.',',');
+document.getElementById('msg').textContent=sc+' din '+Q.length+' răspunsuri corecte. '+(sc>=7?'Ești pregătit pentru laborator. Scanează codul QR și montează cele 5 traductoare!':'Recitește secțiunea 3 și încearcă din nou jocul 3D.')}};
+qz.appendChild(d);
+const r=document.createElement('div');r.innerHTML=`${n+1}. <i></i>`;bu.appendChild(r)});
+</script></body></html>
